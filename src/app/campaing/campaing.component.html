@@ -1,0 +1,181 @@
+<!-- Campaing Details Code -->
+<ng-template [ngIf]="displayName==='loadUsers'">
+    <form class="p-3 bg-light text-center">
+        <div class="user-list text-center">
+            <div class="row g-0">
+                <div class="col  mb-3 text-center p-2 bg-light">
+                    <span class="fs-3">User Details</span>
+                </div>
+            </div>
+            <table class="table text-center">
+                <thead>
+                  <tr>
+                    <th>ID</th><br>
+                    <th>Name</th><br>
+                    <th>Phone Number</th><br>
+                    <th>Email ID</th><br>
+                    <th>Password</th><br>
+                    <th>Address</th>
+                  </tr>
+                </thead>
+            <tbody class="tbody text-center">
+                <ng-container *ngFor="let user of Users">
+                    <tr (click)="toggleRow(user)">
+                        <td>{{user.id}}</td><br>
+                        <td>{{user.name}}</td><br>
+                        <td>{{user.phone}}</td><br>
+                        <td>{{user.email}}</td><br>
+                        <td>{{user.password}}</td><br>
+                        <td>{{user.address}}</td>
+                    </tr>
+                    <tr *ngIf="expandedRowId === user.id">
+                        <td colspan="6">
+                            <!-- Display expanded data for the clicked row -->
+                            <div class="p-3 bg-light">
+                                <div class="row g-0">
+                                    <div class="col mb-3 text-center p-2 bg-light">
+                                        <span class="fs-3">Campaign Details</span>
+                                    </div>
+                                </div>
+                                <!-- Display user details for the expanded row -->
+                                <span *ngFor="let campaign of campaignData">
+                                    <li> ID: {{ campaign.id}}</li>
+                                    <li> Skills: {{ campaign.skills}}</li>
+                                    <li> Stream: {{campaign.stream}}</li>
+                                    <li> Year: {{campaign.year}}</li>
+                                    <li> Score: {{campaign.score}}</li>
+                                  </span>
+                                <!-- <div class="row">
+                                    <div class="col mb-3">
+                                        <label for="skills" class="form-label">Skills</label>
+                                        <input type="text" [(ngModel)]="expandedUserData.skills" name="skills" class="form-control" id="skills" placeholder="Enter Your Skills">
+                                    </div>
+                                    <div class="col mb-3">
+                                        <label for="stream" class="form-lable">Stream </label>
+                                        <input type="text" [(ngModel)]="expandedUserData.stream" name="stream" class="form-control" id="stream" placeholder="Enter Your Stream">
+                                    </div>
+                                    <div class="col mb-3">
+                                        <label for="year" class="form-lable">Year</label>
+                                        <input type="text" [(ngModel)]="expandedUserData.year" name="year" class="form-control" id="year" placeholder="Enter Your Year">
+                                    </div>
+                                    <div class="col mb-3">
+                                        <label for="score" class="form-lable">Score</label>
+                                        <input type="text" [(ngModel)]="expandedUserData.score" name="score" class="form-control" id="score" placeholder="Enter Your Score">
+                                    </div> -->
+                                        <!-- Add similar code for other user details -->
+                                <!-- </div>
+                                <div class="p-3 bg-light">
+                                    <div class="row g-0">
+                                      <div class="col mb-3 text-center p-2 bg-light">
+                                        <span class="fs-3">Campaign Data</span>
+                                      </div>
+                                    </div>
+                                    <div class="row" *ngFor="let campaign of campaignData"> -->
+                                      <!-- Display campaign data here -->
+                                      <!-- <div class="col mb-3">
+                                        Example: -->
+                                        <!-- <p>{{ campaign.skills }}</p>
+                                        <p>{{ campaign.stream }}</p>
+                                        <p>{{ campaign.year }}</p>
+                                        <p>{{ campaign.score}}</p> -->
+
+                                        <!-- Add similar code for other campaign details -->
+                                      <!-- </div>
+                                    </div>
+                                  </div> -->
+                                <div class="row">
+                                    <!-- Add buttons or actions here as needed -->
+                                    <div class="col mb-3">
+                                        <div class=" text-center">
+                                            <button type="submit" class="btn btn-secondary">Back</button>
+                                        </div>
+                                    </div>
+                                    <div class="col mb-3">
+                                        <div class=" text-center">
+                                            <button class="btn btn-primary" type="button">Edit</button>
+                                            <!-- *ngIf="!isEditing" (click)="switchToEditView(emaildata)" -->
+                                        </div>
+                                    </div>
+                                    <div class="col mb-3">
+                                        <div class=" text-center">
+                                            <button type="submit" class="btn btn-success"> Update </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+          </table>
+          <div class="row">
+            <div class="col  mb-3">
+                <div class=" text-center">
+                    <button type="submit" class="btn btn-secondary" routerLink="/login">Back</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </form>
+</ng-template>
+
+<!-- <ng-template [ngIf]="displayName==='addDetails'">
+    <form class="p-3 bg-light">
+            <div class="row g-0">
+                <div class="col mb-3 text-center p-2 bg-light">
+                    <span class="fs-3"> Campaing Details</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <label for="skills" class="form-lable">Skills</label>
+                    <input type="text" [(ngModel)]="skills"  name="skills" class="form-control" id="skills" placeholder="Enter Your Skills">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <label for="stream" class="form-lable">Stream </label>
+                    <input type="text" [(ngModel)]="stream" name="stream" class="form-control" id="stream" placeholder="Enter Your Stream">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <label for="year" class="form-lable">Year</label>
+                    <input type="text" [(ngModel)]="year" name="year" class="form-control" id="year" placeholder="Enter Your Year">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <label for="score" class="form-lable">Score</label>
+                    <input type="text" [(ngModel)]="score" name="score" class="form-control" id="score" placeholder="Enter Your Score">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <div class=" text-center">
+                        <button type="submit" class="btn btn-secondary">Back</button>
+                    </div>
+                </div>
+                <div class="col mb-3">
+                    <div class=" text-center">
+                        <button class="btn btn-primary" type="button">Edit</button> -->
+                        <!-- *ngIf="!isEditing" (click)="switchToEditView(emaildata)" -->
+                    <!-- </div>
+                </div>
+                <div class="col mb-3">
+                    <div class=" text-center">
+                        <button type="submit" class="btn btn-success"> Update </button>
+                    </div>
+                </div>
+            </div>
+    </form>
+</ng-template> -->
+
+
+<!-- <select class="form-select" aria-label="Default select example">
+    <option selected>Select your skills</option>
+    <option value="1">Java</option>
+    <option value="2">HTML</option>
+    <option value="3">CSS</option>
+    <option value="4">Python</option>
+  </select> -->
